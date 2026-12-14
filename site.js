@@ -53,6 +53,7 @@ function render() {
     const mark = s.img ? "" : `<span class="mark" aria-hidden="true"></span>`;
     return `<article class="svc ${s.kind}" style="grid-area:${s.area}">${img}${mark}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`;
   }).join("");
+  document.querySelectorAll("[data-pdf]").forEach((x) => { x.href = `profile/${lang}.pdf` + (x.dataset.page ? `#page=${x.dataset.page}` : ""); });
   document.getElementById("steps").innerHTML = STEPS.map((s) => `<li><b>${esc(s[lang][0])}</b><span>${esc(s[lang][1])}</span></li>`).join("");
 }
 
