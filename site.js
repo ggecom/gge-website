@@ -1,12 +1,12 @@
 // GGE company site: services, steps and the Arabic / English switch.
 const SERVICES = [
-  { area: "a", kind: "photo big", img: "construction.png",
+  { area: "a", kind: "photo big", img: "construction.webp",
     ar: ["المقاولات والأعمال المدنية", "إنشاء المباني والبنية التحتية والترميم والتشطيبات والأسوار، وتوريد وتصنيع وتركيب الواجهات والكلادينج."],
     en: ["Contracting & civil works", "Buildings, infrastructure, renovation, finishes and fencing, plus supply, fabrication and installation of façades and cladding."] },
-  { area: "b", kind: "photo", img: "hvac.png",
+  { area: "b", kind: "photo", img: "hvac.webp",
     ar: ["التكييف والأنظمة الميكانيكية", "التكييف المركزي والمياه المبرّدة والتهوية ومجاري الهواء والعزل، من التركيب حتى الاختبار والتشغيل."],
     en: ["HVAC & mechanical", "Central air conditioning, chilled water, ventilation, ductwork and insulation, from installation to testing and commissioning."] },
-  { area: "c", kind: "photo", img: "electrical.png",
+  { area: "c", kind: "photo", img: "electrical.webp",
     ar: ["الكهرباء والتحكم وأجهزة القياس", "اللوحات والكابلات وأنظمة الجهد المنخفض وBMS، وأجهزة القياس والتحكم PLC وRTU وSCADA."],
     en: ["Electrical, controls & instrumentation", "Panels, cabling, low-voltage systems and BMS, plus instrumentation and PLC, RTU and SCADA controls."] },
   { area: "d", kind: "forest",
@@ -60,7 +60,7 @@ function render() {
 
   document.getElementById("svc").innerHTML = SERVICES.map((s) => {
     const [h, p] = s[lang];
-    const img = s.img ? `<img src="${s.img}" alt="" loading="lazy">` : "";
+    const img = s.img ? `<img src="${s.img}" alt="" loading="lazy" decoding="async">` : "";
     const mark = s.img ? "" : `<span class="mark" aria-hidden="true"></span>`;
     return `<article class="svc ${s.kind}" style="grid-area:${s.area}">${img}${mark}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`;
   }).join("");

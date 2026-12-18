@@ -278,3 +278,23 @@ html[dir=ltr] .pbar{transform-origin:left center}
 .foot-grid img.foot-logo{height:30px;width:auto}
 @media (max-width:560px){.plan{padding:18px 14px 12px}.plan-rows li{height:30px}.pbar{font-size:12px;padding-inline:12px}}
 @media (prefers-reduced-motion:reduce){.pbar{animation:none}}
+
+/* ---------- polish pass (19/12/2026): press feedback, touch-safe hover, eased motion, themed browser surfaces ---------- */
+:root{--ease-out:cubic-bezier(.23,1,.32,1)}
+::selection{background:var(--leaf-soft);color:var(--forest-2)}
+input,textarea,select{caret-color:var(--leaf-ink);accent-color:var(--leaf)}
+.steps li::before,.fcontact,.ci-txt b,.rfq-done b,.legal{font-variant-numeric:tabular-nums}
+.btn,.lang,.rfq-choice,.rfq-x,.ci{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .16s var(--ease-out)}
+.btn:active,.lang:active,.rfq-choice:active,.rfq-x:active,.ci:active{transform:scale(.97)}
+.svc.photo img{transition:transform .6s var(--ease-out)}
+.rfq[open]{animation:rfqIn .3s var(--ease-out)}
+@keyframes rfqIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+/* hover effects only where a real pointer hovers (taps on phones don't leave cards zoomed) */
+@media (hover:none){
+  .svc.photo:hover img{transform:none}
+  .nav a:hover{border-bottom-color:transparent}
+}
+@media (prefers-reduced-motion:reduce){
+  .btn:active,.lang:active,.rfq-choice:active,.rfq-x:active,.ci:active{transform:none}
+  .rfq[open]{animation:none}
+}
