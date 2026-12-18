@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css?v=4">
+<link rel="stylesheet" href="site.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main" data-ar="انتقل إلى المحتوى" data-en="Skip to content">انتقل إلى المحتوى</a>
@@ -48,8 +48,10 @@
           <a class="btn btn-ghost" href="#services" data-ar="تصفّح خدماتنا" data-en="Browse our services">تصفّح خدماتنا</a>
         </div>
       </div>
-      <figure class="hero-shot">
-        <img src="hero.png" alt="" width="1017" height="1100" fetchpriority="high">
+      <figure class="plan" aria-labelledby="plan-cap">
+        <figcaption id="plan-cap" class="plan-cap" data-ar="نطاق أعمالنا في مشروعك" data-en="Our scope on your project">نطاق أعمالنا في مشروعك</figcaption>
+        <ol class="plan-rows" id="plan"></ol>
+        <div class="plan-axis" aria-hidden="true"><span data-ar="الأساس" data-en="Foundation">الأساس</span><span data-ar="التشغيل" data-en="Operation">التشغيل</span></div>
       </figure>
     </div>
     <div class="bars" aria-hidden="true"><i></i><i></i></div>
@@ -121,7 +123,7 @@
 
 <footer class="foot">
   <div class="wrap foot-grid">
-    <img src="logo.png" alt="GGE" width="140" height="63" loading="lazy">
+    <img class="foot-logo" src="logo-co.png" alt="شركة عين الخضراء الخليجية — Gulf Green Eye Co." width="1426" height="180" loading="lazy">
     <div class="legal">
       <span data-ar="شركة عين الخضراء الخليجية" data-en="Gulf Green Eye Co.">شركة عين الخضراء الخليجية</span>
       <span data-ar="الرقم الموحد 7017013256" data-en="Unified No. 7017013256">الرقم الموحد 7017013256</span>
@@ -181,6 +183,6 @@
     </div>
   </div>
 </dialog>
-<script src="site.js?v=4"></script>
+<script src="site.js?v=5"></script>
 </body>
 </html>

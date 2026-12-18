@@ -257,3 +257,24 @@ html[dir=rtl] .ci-txt b{text-align:right}
 @media (max-width:600px){.rfq-choices,.rfq-grid{grid-template-columns:1fr}.rfq-body{padding:18px}.rfq-actions .btn{flex:1}}
 .rfq [hidden]{display:none!important}
 html,body{overflow-x:clip}
+
+/* hero schedule: each slanted bar is one of our scopes, from foundation to operation */
+.plan{margin:0;padding:26px 26px 18px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(255,255,255,.04)}
+.plan-cap{font-size:14px;color:#A9BEB0;margin-bottom:16px;font-weight:500}
+.plan-rows{list-style:none;margin:0;padding:0;display:grid;gap:9px;position:relative}
+.plan-rows::before{content:"";position:absolute;inset:-6px 0;pointer-events:none;background:repeating-linear-gradient(90deg,rgba(255,255,255,.07) 0 1px,transparent 1px 12.5%)}
+html[dir=rtl] .plan-rows::before{background:repeating-linear-gradient(270deg,rgba(255,255,255,.07) 0 1px,transparent 1px 12.5%)}
+.plan-rows li{position:relative;height:34px}
+.pbar{position:absolute;top:0;bottom:0;inset-inline-start:calc(var(--from) * 1%);width:calc((var(--to) - var(--from)) * 1%);display:flex;align-items:center;padding-inline:16px;font-size:13.5px;font-weight:600;white-space:nowrap;isolation:isolate;transform-origin:right center;animation:grow .8s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--to) * 6ms)}
+html[dir=ltr] .pbar{transform-origin:left center}
+.pbar::before{content:"";position:absolute;inset:0;z-index:-1;clip-path:polygon(10px 0,100% 0,calc(100% - 10px) 100%,0 100%)}
+.pbar.w{color:var(--forest-2)} .pbar.w::before{background:#fff}
+.pbar.s{color:#fff} .pbar.s::before{background:var(--steel)}
+.pbar.l{color:var(--forest-2)} .pbar.l::before{background:var(--leaf)}
+.pbar:hover::before{filter:brightness(1.1)}
+.pbar.out span{position:absolute;inset-inline-end:calc(100% + 10px);color:#E2ECE5;font-weight:500}
+.plan-axis{display:flex;justify-content:space-between;margin-top:14px;font-size:13px;color:#A9BEB0;border-top:1px solid rgba(255,255,255,.14);padding-top:8px}
+@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.foot-grid img.foot-logo{height:30px;width:auto}
+@media (max-width:560px){.plan{padding:18px 14px 12px}.plan-rows li{height:30px}.pbar{font-size:12px;padding-inline:12px}}
+@media (prefers-reduced-motion:reduce){.pbar{animation:none}}

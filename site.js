@@ -19,6 +19,17 @@ const SERVICES = [
     ar: ["الطاقة الشمسية وتأجير المعدات", "تركيب أنظمة الطاقة الشمسية، وتأجير معدات الرفع والنقل والطاقة والإنشاء حسب احتياج مشروعك."],
     en: ["Solar & equipment rental", "Solar power installations, and rental of lifting, transport, power and construction equipment to suit your project."] },
 ];
+// The hero schedule: where each scope sits between foundation (0) and operation (100).
+const PLAN = [
+  { from: 0, to: 46, tone: "w", href: "#services", ar: "الأعمال المدنية", en: "Civil works" },
+  { from: 8, to: 70, tone: "s", href: "#how", ar: "توريد المواد والمعدات", en: "Materials & equipment" },
+  { from: 4, to: 92, tone: "s", href: "#cabins", ar: "الكبائن والمرافق المؤقتة", en: "Cabins & site facilities" },
+  { from: 30, to: 78, tone: "w", href: "#services", ar: "التكييف والميكانيكا", en: "HVAC & mechanical" },
+  { from: 34, to: 82, tone: "w", href: "#services", ar: "الكهرباء وأجهزة القياس", en: "Electrical & I&C" },
+  { from: 36, to: 80, tone: "w", href: "#services", ar: "السباكة ومكافحة الحريق", en: "Plumbing & fire" },
+  { from: 64, to: 90, tone: "w", out: true, href: "#services", ar: "الطاقة الشمسية", en: "Solar power" },
+  { from: 84, to: 100, tone: "l", out: true, href: "#how", ar: "الاختبار والتشغيل والتسليم", en: "Testing, commissioning & handover" },
+];
 const STEPS = [
   { ar: ["فهم المتطلبات", "نزور الموقع ونحدد نطاق العمل معك."], en: ["Understand the brief", "We visit the site and agree the scope with you."] },
   { ar: ["التصميم", "مخططات وحلول تناسب الموقع والميزانية."], en: ["Design", "Drawings and solutions that fit the site and budget."] },
@@ -54,6 +65,8 @@ function render() {
     return `<article class="svc ${s.kind}" style="grid-area:${s.area}">${img}${mark}<div><h3>${esc(h)}</h3><p>${esc(p)}</p></div></article>`;
   }).join("");
   document.querySelectorAll("[data-pdf]").forEach((x) => { x.href = `profile/${lang}.pdf` + (x.dataset.page ? `#page=${x.dataset.page}` : ""); });
+  document.getElementById("plan").innerHTML = PLAN.map((p) =>
+    `<li style="--from:${p.from};--to:${p.to}"><a class="pbar ${p.tone}${p.out ? " out" : ""}" href="${p.href}"><span>${esc(p[lang])}</span></a></li>`).join("");
   document.getElementById("steps").innerHTML = STEPS.map((s) => `<li><b>${esc(s[lang][0])}</b><span>${esc(s[lang][1])}</span></li>`).join("");
 }
 
